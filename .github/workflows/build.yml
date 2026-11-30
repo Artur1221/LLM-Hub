@@ -1,7 +1,7 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch: # Lets you click "Run workflow" manually in the Actions tab
+  workflow_dispatch:
   push:
     branches: [ main ]
 
@@ -18,9 +18,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Configure local.properties with DEBUG_PREMIUM
         run: |
@@ -40,4 +37,3 @@ jobs:
           name: LLM-Hub-Unlocked-APK
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          
