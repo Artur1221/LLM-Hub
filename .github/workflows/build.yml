@@ -19,6 +19,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Accept Android SDK licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+
       - name: Configure local.properties with DEBUG_PREMIUM
         run: |
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
